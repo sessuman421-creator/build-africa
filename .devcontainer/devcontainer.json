@@ -1,0 +1,23 @@
+{
+  "name": "Bridge Africa Django",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "runServices": ["app", "db"],
+  "workspaceFolder": "/workspaces/build-africa",
+  "forwardPorts": [8000, 5432],
+  "portsAttributes": {
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "ignore"
+    }
+  },
+  "postCreateCommand": "if [ ! -x backend/.venv/bin/python ] || ! backend/.venv/bin/python -m pip --version >/dev/null 2>&1; then rm -rf backend/.venv && python -m venv backend/.venv; fi && backend/.venv/bin/python -m pip install -r backend/requirements.txt",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  }
+}

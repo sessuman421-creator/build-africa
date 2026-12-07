@@ -1,0 +1,10 @@
+asgiref==3.13.0
+Django==6.1.4
+django-environ==0.14.0
+djangorestframework==3.18.3
+djangorestframework-simplejwt[crypto]==5.5.1
+django-filter==26.2
+drf-spectacular==0.30.0
+psycopg==3.3.9
+psycopg-binary==3.3.9
+sqlparse==0.6.1
